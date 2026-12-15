@@ -30,11 +30,8 @@ def marcar_concluida(id_tarefa):
     """Busca uma tarefa pelo ID correspondente na exibição e a conclui."""
     tarefas_ordenadas = obter_tarefas_ordenadas()
     
-    # Verifica se o ID é válido dentro do tamanho atual da lista
     if 1 <= id_tarefa <= len(tarefas_ordenadas):
-        # Encontra a tarefa na lista ordenada
         tarefa_alvo = tarefas_ordenadas[id_tarefa - 1]
-        # Atualiza a tarefa original dentro da lista_de_tarefas global
         tarefa_alvo["status"] = "concluída"
         print(f"\nTarefa '{tarefa_alvo['descrição']}' marcada como concluída!")
     else:
@@ -74,6 +71,10 @@ def main():
         if opcao == "1":
             descricao = input("Digite a descrição da tarefa: ").strip()
             
+            if not descricao:
+                print("\nErro: A descrição da tarefa não pode ser vazia.")
+                continue
+            
             while True:
                 try:
                     prioridade = int(input("Digite a prioridade (1 a 5, onde 1 é a mais alta): "))
@@ -92,7 +93,7 @@ def main():
             if not lista_de_tarefas:
                 print("\nNão há tarefas para concluir.")
             else:
-                mostrar_tarefas() # Mostra a lista antes para o usuário ver os IDs atualizados
+                mostrar_tarefas()
                 id_tarefa = pedir_id_valido("\nDigite o ID da tarefa que deseja concluir: ")
                 marcar_concluida(id_tarefa)
 
@@ -100,7 +101,7 @@ def main():
             if not lista_de_tarefas:
                 print("\nNão há tarefas para remover.")
             else:
-                mostrar_tarefas() # Mostra a lista antes para o usuário ver os IDs atualizados
+                mostrar_tarefas()
                 id_tarefa = pedir_id_valido("\nDigite o ID da tarefa que deseja remover: ")
                 remover_tarefa(id_tarefa)
 
